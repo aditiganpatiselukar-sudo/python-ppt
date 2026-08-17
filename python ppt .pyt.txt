@@ -1,0 +1,38 @@
+# Simple Password Generator
+import random
+
+# Define character sets
+uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+lowercase = "abcdefghijklmnopqrstuvwxyz"
+digits = "0123456789"
+symbols = "!@#$%^&*()_+-=[]{}|;:,.<>?"
+
+# Get password length from user
+length = int(input("Enter password length: "))
+
+# (Optional) Get user preference for character types
+include_upper = input("Include uppercase letters? (y/n): ").lower() == 'y'
+include_lower = input("Include lowercase letters? (y/n): ").lower() == 'y'
+include_digits = input("Include numbers? (y/n): ").lower() == 'y'
+include_symbols = input("Include symbols? (y/n): ").lower() == 'y'
+
+# Create a pool of characters based on selection
+pool = ""
+
+if include_upper:
+    pool += uppercase
+
+if include_lower:
+    pool += lowercase
+
+if include_digits:
+    pool += digits
+
+if include_symbols:
+    pool += symbols
+
+# Generate random password
+password = ''.join(random.choice(pool) for _ in range(length))
+
+# Display generated password
+print(f"\nGenerated Password: {password}")
